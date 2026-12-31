@@ -1,6 +1,24 @@
-from itertools import permutations
 def solution(n, m):
-    return list(permutations(range(1,n+1),m))
+    nums = [i for i in range(1, n+1)]
+
+    answer = []
+    vis = [0]*n
+    def bt(k,result):
+        if k==m:
+            answer.append(result[:])
+            return
+
+        for i in range(n):
+            if vis[i]: continue
+
+            result.append(nums[i])
+            vis[i] = 1
+            bt(k+1,result)
+            vis[i] = 0
+            result.pop()
+
+    bt(0,[])
+    return answer
 
 
 # ---- 입출력 코드 ----
