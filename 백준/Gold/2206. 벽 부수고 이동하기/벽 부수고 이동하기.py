@@ -1,8 +1,7 @@
 
 from collections import deque
 
-dx = [0,0,-1,1]
-dy = [-1,1,0,0]
+dir = [(0,-1),(0,1),(-1,0),(1,0)]
 
 def solution(n, m, board):
     Q = deque([(0,0,0)]) # x, y, 벽 부수기 사용 여부
@@ -16,8 +15,8 @@ def solution(n, m, board):
         if (x,y) == (n-1,m-1):
             return vis[x][y][used]
 
-        for i in range(4):
-            nx,ny = x+dx[i], y+dy[i]
+        for dx,dy in dir:
+            nx,ny = x+dx, y+dy
 
             if not (0<=nx<n and 0<=ny<m):
                 continue
