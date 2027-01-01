@@ -1,41 +1,53 @@
+from itertools import combinations
+from collections import deque
+
 dir = [(0, -1), (0, 1), (-1, 0), (1, 0)]
 
 def solution(board):
-    vis = set()
     answer = 0
-    checked = set()
+    pos = [(i, j) for i in range(5) for j in range(5)]
 
-    def possible():
-        key = tuple(sorted(vis))
-        if sum(1 if board[tx][ty] == "S" else 0 for tx, ty in vis) >= 4 and not (key in checked):
-            checked.add(key)
+    def som(case):
+        cntSom = 0
+        for x, y in case:
+            if board[x][y] == "S":
+                cntSom += 1
+
+        if cntSom >= 4:
             return True
-        return False
+        else:
+            return False
 
-    def fun(k):
-        nonlocal answer
-        if k == 7:
-            if possible():
-                answer += 1
-            return
+    def connected(case):
+        vis = [[0] * 5 for _ in range(5)]
+        sx, sy = case[0]
 
-        for x, y in vis:
+        vis[sx][sy] = 1
+        Q = deque([(sx, sy)])
+        cnt = 1
+        while Q:
+            x, y = Q.popleft()
             for dx, dy in dir:
                 nx, ny = x + dx, y + dy
                 if not (0 <= nx < 5 and 0 <= ny < 5):
                     continue
-                if (nx, ny) in vis:
+                if vis[nx][ny]:
                     continue
-                vis.add((nx, ny))
-                fun(k + 1)
-                vis.remove((nx, ny))
+                if (nx, ny) not in case:
+                    continue
+                vis[nx][ny] = 1
+                Q.append((nx, ny))
+                cnt += 1
 
-    for i, row in enumerate(board):
-        for j, v in enumerate(row):
-            if v == "S":
-                vis.add((i, j))
-                fun(1)
-                vis.remove((i, j))
+        if cnt == 7:
+            return True
+        else:
+            return False
+
+    answer = 0
+    for case in combinations(pos, 7):
+        if som(case) and connected(case):
+            answer += 1
 
     return answer
 
