@@ -1,17 +1,15 @@
 def solution(n):
     d = [1e9] * (n + 1)
-    d[n] = 0
-    for i in range(n, -1, -1):
-        if d[1] != 1e9:
-            return d[1]
+    d[1] = 0
+    for i in range(1, n):
+        if i * 3 <= n:
+            d[i * 3] = min(d[i * 3], d[i] + 1)
+        if i * 2 <= n:
+            d[i * 2] = min(d[i * 2], d[i] + 1)
+        if i + 1 <= n:
+            d[i + 1] = min(d[i + 1], d[i] + 1)
 
-        if i % 3 == 0:
-            d[i // 3] = min(d[i // 3],d[i] + 1)
-
-        if i % 2 == 0:
-            d[i // 2] = min(d[i // 2],d[i] + 1)
-
-        d[i - 1] = min(d[i-1],d[i] + 1)
+    return d[n]
 
 
 # ---- 입출력 코드 ----
